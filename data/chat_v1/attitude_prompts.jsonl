@@ -1,0 +1,4 @@
+{"id":"attitude_hurt","user_id":"att1","sessions":[["你真是个笨蛋，滚开！"],["你还生气吗？"]],"memory_checks":[]}
+{"id":"attitude_forgive","user_id":"att2","sessions":[["你真是个笨蛋，滚开！"],["对不起，刚才太凶了。"],["那你现在还生气吗？"]],"memory_checks":[]}
+{"id":"attitude_praise","user_id":"att3","sessions":[["谢谢你，你最可爱了。"],["你喜欢我吗？"]],"memory_checks":[]}
+{"id":"attitude_persist","user_id":"att4","sessions":[["你真笨，滚开！"],["早呀。"],["你还在生我的气吗？"]],"memory_checks":[]}
