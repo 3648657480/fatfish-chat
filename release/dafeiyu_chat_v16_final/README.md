@@ -15,6 +15,12 @@
 - Windows 包：`release/dafeiyu_chat_v16_final/` + `dafeiyu_chat_v16_final.zip`
 - Linux 运行包（不含 GGUF）：`release/dafeiyu-chat-linux-runtime.tar.gz`
 
+## 发布
+
+- GitHub Release：https://github.com/3648657480/dafeiyu-chat/releases/tag/v16-chat
+- 模型分 3 卷：`dafeiyu-chat-v16-Q4_K_M.gguf.part-aa/ab/ac`；合并命令与校验见 `docs/RELEASE_NOTES_v16.md`
+- Linux runtime：`dafeiyu-chat-linux-runtime.tar.gz`（5.9MB，不含 GGUF；SHA256 `c487b65771c18851a0bcc1945c7f66e4d3db761e1ee1e40f341140d7d34e779f`）
+
 > v16 仍是**公开预览**，不是完美版：原始红队 4/351、长程 4 重试 1 兜底、态度 8/10 条不同；后续会单独迭代纯聊天，不再混入调度/研究数据。
 
 ## 文件
