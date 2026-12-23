@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env bash
+#!/usr/bin/env bash
 # 大肥鱼 chat_v16 纯聊天版 / Linux 启动器
 # 只做聊天：默认开 guard + 记忆；没有调度、没有 lab。
 set -euo pipefail
@@ -6,7 +6,7 @@ set -euo pipefail
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$DIR"
 
-GGUF="${DAFEIYU_GGUF:-$DIR/fatfish-chat-v16-Q4_K_M.gguf}"
+GGUF="${DAFEIYU_GGUF:-$DIR/Fatfish-Chat-V17-Q4_K_M.gguf}"
 OLLAMA_MODEL="${DAFEIYU_OLLAMA_MODEL:-fatfish-chat}"
 BACKEND="${DAFEIYU_BACKEND:-auto}"
 BIN="${DAFEIYU_LLAMA_BIN:-$DIR/bin/llama-completion}"
@@ -21,7 +21,7 @@ usage() {
 
 本脚本自己的选项（其余选项原样传给 Python 运行时）：
   --backend auto|ollama|llama   默认 auto：Ollama 可用就用 Ollama，否则用包内 llama.cpp
-  --gguf PATH                   llama.cpp 用的 GGUF；默认包内 fatfish-chat-v16-Q4_K_M.gguf
+  --gguf PATH                   llama.cpp 用的 GGUF；默认包内 Fatfish-Chat-V17-Q4_K_M.gguf
   --ollama-model NAME           Ollama 模型名；默认 fatfish-chat
 
 常用示例：
