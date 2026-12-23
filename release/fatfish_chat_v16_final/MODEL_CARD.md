@@ -2,12 +2,12 @@
 
 ## 基本信息
 
-- 名称：大肥鱼（鲸鱼娘）chat_v16 纯聊天版
+- 名称：大肥鱼（鲸鱼娘）Fatfish Chat V16（大肥鱼纯聊天）
 - 类型：文本角色聊天（非官方同人二创）
 - 底座：`Qwen2.5-7B-Instruct`（Apache-2.0）
 - 适配器：`phase3_chat_v16`（LoRA rank 32；合并 bf16 → f16 → Q4_K_M）
 - 文件：`fatfish-chat-v16-Q4_K_M.gguf`（4.4GB）
-- SHA256：`14d6d5535d17d3bb43bfcd3f6fbc2f97a59f1f9d63802251d1e93181f0a7c580`
+- SHA256：`67621e52de0f24ba1763929e662360bd1745a04766fcfbc2b419a0ab111dd9f6`
 - 元数据：`general.name = Fatfish-Chat-V16`；`general.architecture` 仍为 `qwen2`（底座来源保留在 README/description）
 - 模板：无默认 system 的 ChatML；人设来自第一人称对话训练
 - 日期：2026-12-23

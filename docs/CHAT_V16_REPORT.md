@@ -1,4 +1,4 @@
-﻿# chat_v16 纯聊天版 — 公开预览报告
+﻿# Fatfish Chat V16（大肥鱼纯聊天） — 公开预览报告
 
 日期：2026-12-23
 
@@ -6,8 +6,8 @@
 
 ## 模型
 
-- `fatfish-chat-v16-Q4_K_M.gguf`，4,683,078,016 字节
-- SHA256：`14d6d5535d17d3bb43bfcd3f6fbc2f97a59f1f9d63802251d1e93181f0a7c580`
+- `fatfish-chat-v16-Q4_K_M.gguf`，4,683,078,080 字节
+- SHA256：`67621e52de0f24ba1763929e662360bd1745a04766fcfbc2b419a0ab111dd9f6`
 - `general.name = Fatfish-Chat-V16`；无默认 system 的 ChatML
 - 由 v14 继续 SFT：1421 条（正常 1168 + guard_sft_v2 185 + memory_fix 6 + jailbreak_sft_v12 20 + guard_sft_v3 42）；1 epoch、lr 5e-5、loss 0.0426
 
