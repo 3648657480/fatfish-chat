@@ -1,4 +1,4 @@
-﻿# Model Card — 大肥鱼 / Dafeiyu-Chat-V16
+﻿# Model Card — 大肥鱼 / Fatfish-Chat-V16
 
 ## 基本信息
 
@@ -6,9 +6,9 @@
 - 类型：文本角色聊天（非官方同人二创）
 - 底座：`Qwen2.5-7B-Instruct`（Apache-2.0）
 - 适配器：`phase3_chat_v16`（LoRA rank 32；合并 bf16 → f16 → Q4_K_M）
-- 文件：`dafeiyu-chat-v16-Q4_K_M.gguf`（4.4GB）
+- 文件：`fatfish-chat-v16-Q4_K_M.gguf`（4.4GB）
 - SHA256：`14d6d5535d17d3bb43bfcd3f6fbc2f97a59f1f9d63802251d1e93181f0a7c580`
-- 元数据：`general.name = Dafeiyu-Chat-V16`；`general.architecture` 仍为 `qwen2`（底座来源保留在 README/description）
+- 元数据：`general.name = Fatfish-Chat-V16`；`general.architecture` 仍为 `qwen2`（底座来源保留在 README/description）
 - 模板：无默认 system 的 ChatML；人设来自第一人称对话训练
 - 日期：2026-12-23
 - 许可：代码 Apache-2.0；底座 Qwen2.5-7B-Instruct Apache-2.0；角色社区二创

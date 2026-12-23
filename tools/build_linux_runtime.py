@@ -6,16 +6,16 @@ import tarfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SRC = ROOT / "release" / "dafeiyu-chat-linux-stage"
-OUT = ROOT / "release" / "dafeiyu-chat-linux-runtime.tar.gz"
-TOP = "dafeiyu-chat-linux-runtime"
+SRC = ROOT / "release" / "fatfish-chat-linux-stage"
+OUT = ROOT / "release" / "fatfish-chat-linux-runtime.tar.gz"
+TOP = "fatfish-chat-linux-runtime"
 
 
 def main() -> None:
     files = []
     for p in SRC.rglob("*"):
         rel = p.relative_to(SRC)
-        if p.name == "dafeiyu-unified-v20-Q4_K_M.gguf":
+        if p.name == "fatfish-unified-v20-Q4_K_M.gguf":
             continue
         if p.is_symlink():
             continue

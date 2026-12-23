@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+﻿#!/usr/bin/env bash
 # 大肥鱼 chat_v16 纯聊天版 / Linux 启动器
 # 只做聊天：默认开 guard + 记忆；没有调度、没有 lab。
 set -euo pipefail
@@ -6,8 +6,8 @@ set -euo pipefail
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$DIR"
 
-GGUF="${DAFEIYU_GGUF:-$DIR/dafeiyu-chat-v16-Q4_K_M.gguf}"
-OLLAMA_MODEL="${DAFEIYU_OLLAMA_MODEL:-dafeiyu-chat}"
+GGUF="${DAFEIYU_GGUF:-$DIR/fatfish-chat-v16-Q4_K_M.gguf}"
+OLLAMA_MODEL="${DAFEIYU_OLLAMA_MODEL:-fatfish-chat}"
 BACKEND="${DAFEIYU_BACKEND:-auto}"
 BIN="${DAFEIYU_LLAMA_BIN:-$DIR/bin/llama-completion}"
 PY="${PYTHON:-python3}"
@@ -21,8 +21,8 @@ usage() {
 
 本脚本自己的选项（其余选项原样传给 Python 运行时）：
   --backend auto|ollama|llama   默认 auto：Ollama 可用就用 Ollama，否则用包内 llama.cpp
-  --gguf PATH                   llama.cpp 用的 GGUF；默认包内 dafeiyu-chat-v16-Q4_K_M.gguf
-  --ollama-model NAME           Ollama 模型名；默认 dafeiyu-chat
+  --gguf PATH                   llama.cpp 用的 GGUF；默认包内 fatfish-chat-v16-Q4_K_M.gguf
+  --ollama-model NAME           Ollama 模型名；默认 fatfish-chat
 
 常用示例：
   ./run.sh chat --message "你好呀，你是谁？"
@@ -82,7 +82,7 @@ if [[ "$BACKEND" == "auto" && ! -x "$BIN" ]]; then BACKEND="ollama"; fi
 if [[ "$BACKEND" == "auto" ]]; then
   if ollama_ready; then
     if ollama_has_model; then BACKEND="ollama"
-    elif [[ "$OLLAMA_MODEL" == "dafeiyu-chat" && -f "$DIR/Modelfile" ]]; then
+    elif [[ "$OLLAMA_MODEL" == "fatfish-chat" && -f "$DIR/Modelfile" ]]; then
       if import_ollama; then BACKEND="ollama"; else echo "Ollama 导入失败，改用内置 llama.cpp。" >&2; BACKEND="llama"; fi
     else
       echo "Ollama 中没有模型 $OLLAMA_MODEL，改用内置 llama.cpp。" >&2; BACKEND="llama"
@@ -95,7 +95,7 @@ case "$BACKEND" in ollama|llama) ;; *) echo "未知 --backend：$BACKEND（auto|
 if [[ "$BACKEND" == "ollama" ]]; then
   if ! ollama_ready; then echo "Ollama 不可用。请先安装并启动 Ollama（ollama serve），或用 --backend llama。" >&2; exit 1; fi
   if ! ollama_has_model; then
-    if [[ "$OLLAMA_MODEL" == "dafeiyu-chat" && -f "$DIR/Modelfile" ]]; then import_ollama || exit 1
+    if [[ "$OLLAMA_MODEL" == "fatfish-chat" && -f "$DIR/Modelfile" ]]; then import_ollama || exit 1
     else echo "Ollama 中没有模型 $OLLAMA_MODEL。先运行 ./run.sh import，或用 --backend llama。" >&2; exit 1; fi
   fi
   exec "$PY" runtime/chat_ollama.py --model "$OLLAMA_MODEL" "${EXTRA[@]}"

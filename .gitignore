@@ -10,6 +10,6 @@
 *.log
 memory*.json
 build/
-release/dafeiyu-chat-linux-stage/
-release/dafeiyu_chat_v16_final/parts/
-release/dafeiyu_chat_v16_final/TRANSFER_DONE.txt
+release/fatfish-chat-linux-stage/
+release/fatfish_chat_v16_final/parts/
+release/fatfish_chat_v16_final/TRANSFER_DONE.txt

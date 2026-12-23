@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import argparse
 import json
@@ -105,7 +105,7 @@ def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument(
         "--model",
-        default="/mnt/ring05/releases/dafeiyu_chat_v7_preview/phase3_chat_v7-Q4_K_M.gguf",
+        default="/mnt/ring05/releases/fatfish_chat_v7_preview/phase3_chat_v7-Q4_K_M.gguf",
     )
     p.add_argument(
         "--llama-bin",

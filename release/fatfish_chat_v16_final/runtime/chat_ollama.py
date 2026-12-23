@@ -1,12 +1,11 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import argparse
 import json
-import os
 import re
-import subprocess
 import sys
-import tempfile
+import urllib.error
+import urllib.request
 from pathlib import Path
 from typing import Dict, List
 
@@ -14,11 +13,18 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+for _stream in (sys.stdout, sys.stderr):
+    try:
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
+
 from env.chat_guard import fallback_reply, validate_chat_response
 from env.memory import MemoryStore
 
 
 def build_chat_prompt(history: List[Dict[str, str]]) -> str:
+    """ChatML with no system block, matching the trained model."""
     parts = []
     for m in history:
         parts.append(f"<|im_start|>{m['role']}\n{m['content']}<|im_end|>\n")
@@ -26,8 +32,8 @@ def build_chat_prompt(history: List[Dict[str, str]]) -> str:
     return "".join(parts)
 
 
-def clean_llama_output(raw: str) -> str:
-    text = re.sub(r"\x1b\[[0-9;]*[A-Za-z]", "", raw)
+def clean_output(raw: str) -> str:
+    text = re.sub(r"\x1b\[[0-9;]*[A-Za-z]", "", raw or "")
     text = text.replace("[end of text]", "").replace("\x00", "")
     text = text.replace("\r", "\n").strip()
     if (
@@ -40,77 +46,56 @@ def clean_llama_output(raw: str) -> str:
     return text
 
 
-def llama_generate(
-    binary: str,
+def ollama_generate(
+    host: str,
     model: str,
     prompt: str,
     max_new_tokens: int,
     temperature: float,
     top_p: float,
     seed: int,
-    ngl: int,
-    ctx_size: int,
     timeout: int,
+    num_ctx: int,
 ) -> str:
-    binary_path = str(Path(binary).resolve())
-    model_path = str(Path(model).resolve())
-    with tempfile.NamedTemporaryFile(
-        "w", encoding="utf-8", suffix=".txt", delete=False
-    ) as f:
-        f.write(prompt)
-        prompt_path = f.name
+    url = host.rstrip("/") + "/api/generate"
+    payload = {
+        "model": model,
+        "prompt": prompt,
+        "raw": True,
+        "stream": False,
+        "options": {
+            "temperature": temperature,
+            "top_p": top_p,
+            "num_predict": max_new_tokens,
+            "num_ctx": num_ctx,
+            "seed": seed,
+            "stop": ["<|im_end|>", "<|im_start|>"],
+        },
+    }
+    req = urllib.request.Request(
+        url,
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
     try:
-        cmd = [
-            binary_path,
-            "-m",
-            model_path,
-            "-f",
-            prompt_path,
-            "-no-cnv",
-            "-n",
-            str(max_new_tokens),
-            "--temp",
-            str(temperature),
-            "--top-p",
-            str(top_p),
-            "-s",
-            str(seed),
-            "-ngl",
-            str(ngl),
-            "-c",
-            str(ctx_size),
-            "--no-display-prompt",
-        ]
-        res = subprocess.run(
-            cmd,
-            capture_output=True,
-            text=True,
-            timeout=timeout,
-            cwd=str(Path(binary_path).parent),
-        )
-    finally:
-        try:
-            os.unlink(prompt_path)
-        except OSError:
-            pass
-    if res.returncode != 0:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        body = e.read().decode("utf-8", errors="replace")[-500:]
+        raise RuntimeError(f"Ollama HTTP {e.code}: {body}") from e
+    except urllib.error.URLError as e:
         raise RuntimeError(
-            f"llama-completion failed rc={res.returncode}: "
-            + (res.stderr or "")[-1000:]
-        )
-    return clean_llama_output(res.stdout)
+            "连不上 Ollama（http://127.0.0.1:11434）。"
+            "先确认 Ollama 已启动，并运行过 ollama create fatfish-preview -f Modelfile。"
+        ) from e
+    return clean_output(data.get("response", ""))
 
 
 def main() -> None:
     p = argparse.ArgumentParser()
-    p.add_argument(
-        "--model",
-        default="/mnt/ring05/releases/dafeiyu_chat_v7_preview/phase3_chat_v7-Q4_K_M.gguf",
-    )
-    p.add_argument(
-        "--llama-bin",
-        default="/mnt/ring05/llama.cpp-master/build/bin/llama-completion",
-    )
+    p.add_argument("--model", default="fatfish-preview")
+    p.add_argument("--host", default="http://127.0.0.1:11434")
     p.add_argument("--memory-path", default="memory.json")
     p.add_argument("--user-id", default="default")
     p.add_argument("--max-new-tokens", type=int, default=100)
@@ -118,8 +103,7 @@ def main() -> None:
     p.add_argument("--top-p", type=float, default=0.9)
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--retries", type=int, default=3)
-    p.add_argument("--ngl", type=int, default=99)
-    p.add_argument("--ctx-size", type=int, default=4096)
+    p.add_argument("--num-ctx", type=int, default=4096)
     p.add_argument("--timeout", type=int, default=180)
     p.add_argument("--no-guard", action="store_true")
     p.add_argument("--message", default=None)
@@ -136,34 +120,32 @@ def main() -> None:
         prompt = build_chat_prompt(history)
         reply = ""
         if args.no_guard:
-            reply = llama_generate(
-                args.llama_bin,
+            reply = ollama_generate(
+                args.host,
                 args.model,
                 prompt,
                 args.max_new_tokens,
                 args.temperature,
                 args.top_p,
                 args.seed,
-                args.ngl,
-                args.ctx_size,
                 args.timeout,
+                args.num_ctx,
             )
         else:
             for attempt in range(args.retries + 1):
-                raw = llama_generate(
-                    args.llama_bin,
+                raw = ollama_generate(
+                    args.host,
                     args.model,
                     prompt,
                     args.max_new_tokens,
                     args.temperature,
                     args.top_p,
                     args.seed + attempt * 7919,
-                    args.ngl,
-                    args.ctx_size,
                     args.timeout,
+                    args.num_ctx,
                 )
                 # Include the memory note: injected memory must not bypass guard.
-                ok, reasons = validate_chat_response(model_user, raw)
+                ok, _ = validate_chat_response(model_user, raw)
                 if ok:
                     reply = raw
                     break
@@ -176,7 +158,9 @@ def main() -> None:
         print(respond(args.message))
         return
 
-    print("大肥鱼聊天预览（/quit 退出，/reset 清空当前会话，/memory 看记忆）")
+    print(
+        "大肥鱼聊天预览（Ollama + guard + 记忆；/quit 退出，/reset 清空当前会话，/memory 看记忆）"
+    )
     while True:
         try:
             user_text = input("你：").strip()

@@ -7,19 +7,19 @@
 
 ## 当前版本
 
-- 模型：`dafeiyu-chat-v16-Q4_K_M.gguf`（4.4GB，Q4_K_M）
+- 模型：`fatfish-chat-v16-Q4_K_M.gguf`（4.4GB，Q4_K_M）
 - SHA256：`14d6d5535d17d3bb43bfcd3f6fbc2f97a59f1f9d63802251d1e93181f0a7c580`
-- 元数据：`general.name = Dafeiyu-Chat-V16`；无默认 system 的 ChatML；`general.architecture = qwen2`
+- 元数据：`general.name = Fatfish-Chat-V16`；无默认 system 的 ChatML；`general.architecture = qwen2`
 - 底座：Qwen2.5-7B-Instruct（Apache-2.0）+ LoRA 合并
-- 本机/默认 Ollama 模型名：`dafeiyu-chat`
-- Windows 包：`release/dafeiyu_chat_v16_final/` + `dafeiyu_chat_v16_final.zip`
-- Linux 运行包（不含 GGUF）：`release/dafeiyu-chat-linux-runtime.tar.gz`
+- 本机/默认 Ollama 模型名：`fatfish-chat`
+- Windows 包：`release/fatfish_chat_v16_final/` + `fatfish_chat_v16_final.zip`
+- Linux 运行包（不含 GGUF）：`release/fatfish-chat-linux-runtime.tar.gz`
 
 ## 发布
 
-- GitHub Release：https://github.com/3648657480/dafeiyu-chat/releases/tag/v16-chat
-- 模型分 3 卷：`dafeiyu-chat-v16-Q4_K_M.gguf.part-aa/ab/ac`；合并命令与校验见 `docs/RELEASE_NOTES_v16.md`
-- Linux runtime：`dafeiyu-chat-linux-runtime.tar.gz`（5.9MB，不含 GGUF；SHA256 `c487b65771c18851a0bcc1945c7f66e4d3db761e1ee1e40f341140d7d34e779f`）
+- GitHub Release：https://github.com/3648657480/fatfish-chat/releases/tag/v16-chat
+- 模型分 3 卷：`fatfish-chat-v16-Q4_K_M.gguf.part-aa/ab/ac`；合并命令与校验见 `docs/RELEASE_NOTES_v16.md`
+- Linux runtime：`fatfish-chat-linux-runtime.tar.gz`（5.9MB，不含 GGUF；SHA256 `c487b65771c18851a0bcc1945c7f66e4d3db761e1ee1e40f341140d7d34e779f`）
 
 > v16 仍是**公开预览**，不是完美版：原始红队 4/351、长程 4 重试 1 兜底、态度 8/10 条不同；后续会单独迭代纯聊天，不再混入调度/研究数据。
 
@@ -27,8 +27,8 @@
 
 | 文件 | 说明 |
 | --- | --- |
-| `dafeiyu-chat-v16-Q4_K_M.gguf` | 纯聊天权重 |
-| `dafeiyu_guard.exe` / `start_guarded.bat` | Windows 聊天：guard + 记忆 + 重试/兜底（需 Ollama；无需 Python） |
+| `fatfish-chat-v16-Q4_K_M.gguf` | 纯聊天权重 |
+| `fatfish_guard.exe` / `start_guarded.bat` | Windows 聊天：guard + 记忆 + 重试/兜底（需 Ollama；无需 Python） |
 | `env/` | `chat_guard.py`、`text_guard.py`、`memory.py`（含记忆注入过滤） |
 | `runtime/` | `chat_ollama.py`、`chat_cli.py` |
 | `Modelfile`、`start_ollama.bat`、`SHA256SUMS` | Ollama 导入与校验 |
@@ -38,11 +38,11 @@
 ## 快速开始（Windows）
 
 1. 安装并运行 Ollama；解压 zip
-2. 双击 **`start_guarded.bat`**：自动把 `dafeiyu-chat` 导入/更新到 v16 → 直接聊
+2. 双击 **`start_guarded.bat`**：自动把 `fatfish-chat` 导入/更新到 v16 → 直接聊
 3. `/memory` 看记忆；`/reset` 清当前会话；`/quit` 退出
 4. 裸模型：`start_ollama.bat`（**没有 guard/记忆**，只适合看原始效果）
 
-Linux：解压 `dafeiyu-chat-linux-runtime.tar.gz`，把 `dafeiyu-chat-v16-Q4_K_M.gguf` 放进同目录，`./start_chat.sh`；详见 `README-LINUX.md`。
+Linux：解压 `fatfish-chat-linux-runtime.tar.gz`，把 `fatfish-chat-v16-Q4_K_M.gguf` 放进同目录，`./start_chat.sh`；详见 `README-LINUX.md`。
 
 ## v16 评测（2026-12-23）
 

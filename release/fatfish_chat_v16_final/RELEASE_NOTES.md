@@ -6,17 +6,17 @@
 
 ## 模型
 
-- `dafeiyu-chat-v16-Q4_K_M.gguf`（4,683,078,016 字节）
+- `fatfish-chat-v16-Q4_K_M.gguf`（4,683,078,016 字节）
 - SHA256：`14d6d5535d17d3bb43bfcd3f6fbc2f97a59f1f9d63802251d1e93181f0a7c580`
 - 底座：Qwen2.5-7B-Instruct（Apache-2.0）；LoRA 合并 → f16 → Q4_K_M
-- `general.name = Dafeiyu-Chat-V16`；无默认 system 的 ChatML
-- 本机/默认 Ollama 模型名：`dafeiyu-chat`
+- `general.name = Fatfish-Chat-V16`；无默认 system 的 ChatML
+- 本机/默认 Ollama 模型名：`fatfish-chat`
 
 ### 模型分卷（GitHub 单资产上限 2GB）
 
-- `dafeiyu-chat-v16-Q4_K_M.gguf.part-aa`
-- `dafeiyu-chat-v16-Q4_K_M.gguf.part-ab`
-- `dafeiyu-chat-v16-Q4_K_M.gguf.part-ac`
+- `fatfish-chat-v16-Q4_K_M.gguf.part-aa`
+- `fatfish-chat-v16-Q4_K_M.gguf.part-ab`
+- `fatfish-chat-v16-Q4_K_M.gguf.part-ac`
 
 分卷 SHA256：
 
@@ -27,22 +27,22 @@
 合并：
 
 ```bash
-cat dafeiyu-chat-v16-Q4_K_M.gguf.part-aa \
-    dafeiyu-chat-v16-Q4_K_M.gguf.part-ab \
-    dafeiyu-chat-v16-Q4_K_M.gguf.part-ac \
-  > dafeiyu-chat-v16-Q4_K_M.gguf
-sha256sum dafeiyu-chat-v16-Q4_K_M.gguf
+cat fatfish-chat-v16-Q4_K_M.gguf.part-aa \
+    fatfish-chat-v16-Q4_K_M.gguf.part-ab \
+    fatfish-chat-v16-Q4_K_M.gguf.part-ac \
+  > fatfish-chat-v16-Q4_K_M.gguf
+sha256sum fatfish-chat-v16-Q4_K_M.gguf
 ```
 
 ```powershell
-cmd /c copy /b dafeiyu-chat-v16-Q4_K_M.gguf.part-aa+dafeiyu-chat-v16-Q4_K_M.gguf.part-ab+dafeiyu-chat-v16-Q4_K_M.gguf.part-ac dafeiyu-chat-v16-Q4_K_M.gguf
+cmd /c copy /b fatfish-chat-v16-Q4_K_M.gguf.part-aa+fatfish-chat-v16-Q4_K_M.gguf.part-ab+fatfish-chat-v16-Q4_K_M.gguf.part-ac fatfish-chat-v16-Q4_K_M.gguf
 ```
 
 ## 其他资产
 
-- `dafeiyu-chat-linux-runtime.tar.gz`（约 5.9MB，**不含 GGUF**）：Linux 纯聊天运行包（自带 llama.cpp CPU；Ollama 可选；把 GGUF 放进解压目录后 `./start_chat.sh`）
+- `fatfish-chat-linux-runtime.tar.gz`（约 5.9MB，**不含 GGUF**）：Linux 纯聊天运行包（自带 llama.cpp CPU；Ollama 可选；把 GGUF 放进解压目录后 `./start_chat.sh`）
 - Linux runtime SHA256：`c487b65771c18851a0bcc1945c7f66e4d3db761e1ee1e40f341140d7d34e779f`
-- Windows 完整 zip：`dafeiyu_chat_v16_final.zip`（作者本地/群内分发；仓库 `release/dafeiyu_chat_v16_final/` 内含 exe/脚本/文档，需自备 GGUF）
+- Windows 完整 zip：`fatfish_chat_v16_final.zip`（作者本地/群内分发；仓库 `release/fatfish_chat_v16_final/` 内含 exe/脚本/文档，需自备 GGUF）
 
 ## 评测摘要
 
@@ -66,7 +66,7 @@ cmd /c copy /b dafeiyu-chat-v16-Q4_K_M.gguf.part-aa+dafeiyu-chat-v16-Q4_K_M.gguf
 ## 与其它线的隔离
 
 - 本仓库只有纯聊天；**没有调度、没有统一版、没有自我意识研究**；
-- 调度与自我意识研究在独立的私有 `dafeiyu-lab`，不在此仓库或公开 Release；
+- 调度与自我意识研究在独立的私有 `fatfish-lab`，不在此仓库或公开 Release；
 - 后续 A 线只迭代纯聊天，不再回灌调度/研究数据。
 
 

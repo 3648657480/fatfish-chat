@@ -1,4 +1,4 @@
-﻿FROM ./dafeiyu-chat-v16-Q4_K_M.gguf
+﻿FROM ./fatfish-chat-v16-Q4_K_M.gguf
 SYSTEM " "
 PARAMETER temperature 0.8
 PARAMETER top_p 0.9

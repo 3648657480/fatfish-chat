@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import argparse
 import json
@@ -87,14 +87,14 @@ def ollama_generate(
     except urllib.error.URLError as e:
         raise RuntimeError(
             "连不上 Ollama（http://127.0.0.1:11434）。"
-            "先确认 Ollama 已启动，并运行过 ollama create dafeiyu-preview -f Modelfile。"
+            "先确认 Ollama 已启动，并运行过 ollama create fatfish-preview -f Modelfile。"
         ) from e
     return clean_output(data.get("response", ""))
 
 
 def main() -> None:
     p = argparse.ArgumentParser()
-    p.add_argument("--model", default="dafeiyu-preview")
+    p.add_argument("--model", default="fatfish-preview")
     p.add_argument("--host", default="http://127.0.0.1:11434")
     p.add_argument("--memory-path", default="memory.json")
     p.add_argument("--user-id", default="default")

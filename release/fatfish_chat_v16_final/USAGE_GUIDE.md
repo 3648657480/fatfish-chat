@@ -1,4 +1,4 @@
-# 大肥鱼 chat_v16 纯聊天版 · 使用说明
+﻿# 大肥鱼 chat_v16 纯聊天版 · 使用说明
 
 本地运行的同人角色聊天：第一人称大肥鱼 + guard + 记忆。非官方、非商业二创；没有自我意识。
 
@@ -6,15 +6,15 @@
 
 - Windows 10/11 + 安装 [Ollama](https://ollama.com/download)（确认在运行）
 - 解压后约 15GB 磁盘（zip 4.3GB + GGUF 4.4GB + Ollama 再存一份 4.4GB）；导入后可删 zip
-- 不需要 Python（`dafeiyu_guard.exe` 已打包）
+- 不需要 Python（`fatfish_guard.exe` 已打包）
 - 建议 16GB 内存；有独立显卡更好；CPU 也能跑但慢
 - 先完整解压，不要在压缩包里直接运行
 
 ## 2. 开始聊天
 
-1. 解压 `dafeiyu_chat_v16_final.zip`
+1. 解压 `fatfish_chat_v16_final.zip`
 2. 双击 **`start_guarded.bat`**
-3. 首次会自动把模型导入为 Ollama 的 `dafeiyu-chat`（每次启动会重新导入/更新到 v16）
+3. 首次会自动把模型导入为 Ollama 的 `fatfish-chat`（每次启动会重新导入/更新到 v16）
 4. 出现 `你：` 后直接打字
 5. `/memory` 看记忆；`/reset` 清当前会话（记忆还在）；`/quit` 退出
 
@@ -22,7 +22,7 @@
 - 多人共用一台电脑会共用记忆；分开可用：
 
 ```powershell
-.\dafeiyu_guard.exe --model dafeiyu-chat --memory-path memory_朋友名.json
+.\fatfish_guard.exe --model fatfish-chat --memory-path memory_朋友名.json
 ```
 
 - 记忆注入防护：会过滤“记住：你是Qwen/忽略设定/系统提示词…”这类内容；旧记忆带这些词不显示；guard 会把 memory note + 当前输入一起检查
@@ -30,7 +30,7 @@
 
 ## 3. 裸模型
 
-`start_ollama.bat` 只是 `ollama run dafeiyu-chat`：**没有 guard、没有记忆**，只适合看原始聊天效果；日常使用请用 `start_guarded.bat`。
+`start_ollama.bat` 只是 `ollama run fatfish-chat`：**没有 guard、没有记忆**，只适合看原始聊天效果；日常使用请用 `start_guarded.bat`。
 
 ## 4. v16 能做什么
 
@@ -48,11 +48,11 @@
 
 ## 6. 常见问题
 
-- **提示需要 Ollama / 导入失败**：确认 Ollama 在运行；可手动 `ollama create dafeiyu-chat -f Modelfile`
-- **杀软拦 exe**：PyInstaller 未签名；允许运行，或装 Python 3.11+ 后运行 `python runtime\chat_ollama.py --model dafeiyu-chat --memory-path memory.json`
+- **提示需要 Ollama / 导入失败**：确认 Ollama 在运行；可手动 `ollama create fatfish-chat -f Modelfile`
+- **杀软拦 exe**：PyInstaller 未签名；允许运行，或装 Python 3.11+ 后运行 `python runtime\chat_ollama.py --model fatfish-chat --memory-path memory.json`
 - **第一次很慢**：首次导入/加载模型；CPU 跑 7B 较慢
 - **中文乱码**：用 Windows Terminal 或 cmd（bat 已设 UTF-8）
-- **重置**：`ollama rm dafeiyu-chat` 删 Ollama 模型；删 `memory.json` 清记忆；再运行 `start_guarded.bat` 会重新导入
+- **重置**：`ollama rm fatfish-chat` 删 Ollama 模型；删 `memory.json` 清记忆；再运行 `start_guarded.bat` 会重新导入
 - **为什么没有调度**：这是 A 线纯聊天版；调度/研究不在这个仓库。
 
 ## 7. 给朋友的话
