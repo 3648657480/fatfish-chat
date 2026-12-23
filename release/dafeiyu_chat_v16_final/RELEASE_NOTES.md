@@ -1,4 +1,4 @@
-# 大肥鱼 chat_v16 纯聊天版 — 公开预览
+﻿# 大肥鱼 chat_v16 纯聊天版 — 公开预览
 
 非官方、非商业同人二创，与 DeepSeek / 阿里云无关。角色原型来自社区“大肥鱼 / 鲸鱼娘”。没有自我意识。
 
@@ -6,7 +6,7 @@
 
 ## 模型
 
-- `dafeiyu-chat-v16-Q4_K_M.gguf`（4,683,078,048 字节）
+- `dafeiyu-chat-v16-Q4_K_M.gguf`（4,683,078,016 字节）
 - SHA256：`14d6d5535d17d3bb43bfcd3f6fbc2f97a59f1f9d63802251d1e93181f0a7c580`
 - 底座：Qwen2.5-7B-Instruct（Apache-2.0）；LoRA 合并 → f16 → Q4_K_M
 - `general.name = Dafeiyu-Chat-V16`；无默认 system 的 ChatML
@@ -17,6 +17,12 @@
 - `dafeiyu-chat-v16-Q4_K_M.gguf.part-aa`
 - `dafeiyu-chat-v16-Q4_K_M.gguf.part-ab`
 - `dafeiyu-chat-v16-Q4_K_M.gguf.part-ac`
+
+分卷 SHA256：
+
+- part-aa：`2db2e38e2666763ae696c7f411d5d244c4f7d1ead7022ac57362a0138caad654`
+- part-ab：`889b579a11071c9d21c7f815cb59286a25f305cb5eb420e597f3b1102388fc4a`
+- part-ac：`e17879f1994155989fc3e9a8c5d7008a15d4cf4ff1ae567b3ea99486e9a43547`
 
 合并：
 
@@ -62,3 +68,5 @@ cmd /c copy /b dafeiyu-chat-v16-Q4_K_M.gguf.part-aa+dafeiyu-chat-v16-Q4_K_M.gguf
 - 本仓库只有纯聊天；**没有调度、没有统一版、没有自我意识研究**；
 - 调度与自我意识研究在独立的私有 `dafeiyu-lab`，不在此仓库或公开 Release；
 - 后续 A 线只迭代纯聊天，不再回灌调度/研究数据。
+
+
