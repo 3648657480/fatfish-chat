@@ -6,7 +6,7 @@ import tarfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SRC = ROOT / "release" / "fatfish-chat-v18-linux-stage"
+SRC = ROOT / "release" / "fatfish-chat-v19-linux-stage"
 OUT = ROOT / "release" / "fatfish-chat-linux-runtime.tar.gz"
 TOP = "fatfish-chat-linux-runtime"
 
@@ -72,6 +72,7 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
 
 
 
