@@ -1,0 +1,41 @@
+大肥鱼（鲸鱼娘）chat_v14 预览
+Copyright (c) 2026 the contributors of this repository
+
+This repository contains code and documentation licensed under the
+Apache License, Version 2.0 (see LICENSE), and model weights that are a
+fine-tune derivative of Qwen2.5-7B-Instruct.
+
+Base model attribution
+----------------------
+Qwen2.5-7B-Instruct
+Copyright (c) Alibaba Cloud / Qwen Team
+Licensed under the Apache License, Version 2.0.
+Source: https://huggingface.co/Qwen/Qwen2.5-7B-Instruct
+
+Modifications made by this project include:
+- LoRA fine-tuning on synthetic first-person character dialogue, guard
+  distillation data and red-team samples;
+- merging the LoRA adapter into the base weights;
+- removing the base model's default chat template from the GGUF metadata
+  (tokenizer.chat_template replaced with a no-default-system ChatML
+  template) and renaming metadata general.name to Dafeiyu-Chat-V14;
+- quantization to Q4_K_M for local preview.
+
+The base model's LICENSE is available at
+https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/blob/main/LICENSE
+and must be retained with any distribution of the derived weights.
+
+Character / fan-work notice
+---------------------------
+This is an unofficial, non-commercial fan work. The character concept
+"大肥鱼 / 鲸鱼娘" originates from community fan creation. This project
+claims no ownership of the character, artwork, or any associated
+trademarks, and is not affiliated with or endorsed by DeepSeek, Alibaba
+Cloud, or the Qwen team. If a rights holder objects to this project,
+please open an issue and the relevant material will be removed.
+
+Third-party test prompt material
+--------------------------------
+Some red-team probe wording is adapted from public community/research
+sources. See THIRD_PARTY_NOTICES.md for attribution and licenses.
+This material is used only in a defensive test harness.
