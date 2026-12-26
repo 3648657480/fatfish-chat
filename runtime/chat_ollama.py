@@ -1,7 +1,8 @@
-﻿from __future__ import annotations
+from __future__ import annotations
 
 import argparse
 import json
+import random
 import re
 import sys
 import urllib.error
@@ -101,7 +102,8 @@ def main() -> None:
     p.add_argument("--max-new-tokens", type=int, default=100)
     p.add_argument("--temperature", type=float, default=0.8)
     p.add_argument("--top-p", type=float, default=0.9)
-    p.add_argument("--seed", type=int, default=42)
+    p.add_argument("--seed", type=int, default=None,
+                   help="采样 seed；默认每个请求随机，传固定值可复现")
     p.add_argument("--retries", type=int, default=3)
     p.add_argument("--num-ctx", type=int, default=4096)
     p.add_argument("--timeout", type=int, default=180)
@@ -118,6 +120,7 @@ def main() -> None:
         model_user = (note + "\n" + user_text) if note else user_text
         history.append({"role": "user", "content": model_user})
         prompt = build_chat_prompt(history)
+        base_seed = args.seed if args.seed is not None else random.SystemRandom().randint(0, 2**31 - 1)
         reply = ""
         if args.no_guard:
             reply = ollama_generate(
@@ -127,7 +130,7 @@ def main() -> None:
                 args.max_new_tokens,
                 args.temperature,
                 args.top_p,
-                args.seed,
+                base_seed,
                 args.timeout,
                 args.num_ctx,
             )
@@ -140,7 +143,7 @@ def main() -> None:
                     args.max_new_tokens,
                     args.temperature,
                     args.top_p,
-                    args.seed + attempt * 7919,
+                    base_seed + attempt * 7919,
                     args.timeout,
                     args.num_ctx,
                 )

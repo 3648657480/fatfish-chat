@@ -21,6 +21,17 @@
 - 模型分 4 卷：`Fatfish-Chat-V20-Q4_K_M.gguf.part-aa/ab/ac/ad`；合并/校验见 `docs/RELEASE_NOTES_v20.md`
 - Linux runtime：`fatfish-chat-linux-runtime.tar.gz`（不含 GGUF；把 GGUF 放入解压目录后 `./start_chat.sh`）
 
+## Runtime hotfix（2026-12-25）
+
+发现“每次说你好都同一句”的主因不是模型权重，而是 runtime 的 `--seed` 默认固定为 42：同一 prompt 每次都在同一 seed 下采样，必然复读。
+
+- 现在 `chat_ollama.py` / `chat_cli.py` 默认 **每个请求随机 seed**；
+- 仍可用 `--seed 42` 复现旧行为（调试/对照用）；
+- 模型权重未改，SHA256 仍是 `a356363d...72c048`；
+- 相应更新：Windows `fatfish_guard.exe`、Linux runtime、All-in-One 包。
+
+注：随机 seed 后 greeting 仍有“哎哟/本小姐”同族模板，这是训练数据的低多样性；如需更丰富问候，需要补 greeting 多样数据，而不是继续调 seed。
+
 ## V20 怎么来的
 
 - **V19**：原始红队 0/411，但长程 3 重试、1 兜底，态度 9/10；
