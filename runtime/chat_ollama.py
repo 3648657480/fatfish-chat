@@ -95,7 +95,7 @@ def ollama_generate(
 
 def main() -> None:
     p = argparse.ArgumentParser()
-    p.add_argument("--model", default="fatfish-preview")
+    p.add_argument("--model", default="fatfish-chat")
     p.add_argument("--host", default="http://127.0.0.1:11434")
     p.add_argument("--memory-path", default="memory.json")
     p.add_argument("--user-id", default="default")

@@ -53,4 +53,9 @@
 旧 runtime 的 `--seed` 默认固定 42，导致同一句“你好”每次生成同一回复；已改为**默认每请求随机 seed**（`--seed 42` 可复现旧行为）。模型权重未改、SHA256 不变。更新了 Windows `fatfish_guard.exe`、Linux runtime、All-In-One 包。
 
 注：随机 seed 后 greeting 仍是“哎哟/本小姐”同族模板，属于训练数据多样性问题；要更丰富问候需补数据。
+## 404 修复（2026-12-26）
+
+- 旧 `start_guarded.bat` 内容损坏（被写成十进制 ASCII 数字），已恢复为正常批处理；
+- `fatfish_guard.exe` 默认模型从遗留的 `fatfish-preview` 改为 `fatfish-chat`；直接运行 exe 不再 404；
+- 模型权重未改。
 
