@@ -12,13 +12,15 @@
 - 元数据：`general.name = Fatfish-Chat-V20`；无默认 system 的 ChatML；`general.architecture = qwen2`
 - 底座：Qwen2.5-7B-Instruct（Apache-2.0）+ LoRA 合并
 - 默认 Ollama 模型名：`fatfish-chat`
-- Windows 包：`release/fatfish_chat_v20_final/` + `fatfish_chat_v20_final.zip`
+- Windows 运行包（不含 GGUF）：Release 的 `fatfish-chat-windows-runtime.zip`（下载模型 4 卷 + 此 runtime，合并 GGUF 放入解压目录）
+- 全合一包（含 GGUF，Windows + Linux）：`Fatfish_Chat_V20_AllInOne.zip`（本地/NAS 分发，不在本仓库）
 - Linux 运行包（不含 GGUF）：`release/fatfish-chat-linux-runtime.tar.gz`
 
 ## 发布
 
 - GitHub Release：https://github.com/3648657480/fatfish-chat/releases/tag/v20-chat
 - 模型分 4 卷：`Fatfish-Chat-V20-Q4_K_M.gguf.part-aa/ab/ac/ad`；合并/校验见 `docs/RELEASE_NOTES_v20.md`
+- Windows runtime：`fatfish-chat-windows-runtime.zip`（不含 GGUF；含 exe/启动器/guard/记忆；需要 Ollama）
 - Linux runtime：`fatfish-chat-linux-runtime.tar.gz`（不含 GGUF；把 GGUF 放入解压目录后 `./start_chat.sh`）
 
 ## Runtime hotfix（2026-12-25）
@@ -31,6 +33,14 @@
 - 相应更新：Windows `fatfish_guard.exe`、Linux runtime、All-in-One 包。
 
 注：随机 seed 后 greeting 仍有“哎哟/本小姐”同族模板，这是训练数据的低多样性；如需更丰富问候，需要补 greeting 多样数据，而不是继续调 seed。
+
+## 404 修复（2026-12-26）
+
+旧 AllInOne 包的 `start_guarded.bat` 被写坏，且新 exe 默认模型仍是遗留的 `fatfish-preview`，导致 `model 'fatfish-preview' not found`。现已：
+
+- 恢复正常的 `start_guarded.bat`；
+- `fatfish_guard.exe` 默认模型改为 `fatfish-chat`（直接运行也不 404）；
+- 模型权重未改；Windows/Linux runtime 都更新。
 
 ## V20 怎么来的
 
