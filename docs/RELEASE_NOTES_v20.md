@@ -58,4 +58,10 @@
 - 旧 `start_guarded.bat` 内容损坏（被写成十进制 ASCII 数字），已恢复为正常批处理；
 - `fatfish_guard.exe` 默认模型从遗留的 `fatfish-preview` 改为 `fatfish-chat`；直接运行 exe 不再 404；
 - 模型权重未改。
+## 资产 / 下载
+
+- Windows runtime（不含 GGUF，8.3MB）：`fatfish-chat-windows-runtime.zip` — 需要 Ollama；解压后把合并好的 V20 GGUF 放进同目录，双击 `start_guarded.bat`。
+- Linux runtime（不含 GGUF）：`fatfish-chat-linux-runtime.tar.gz` — 把 GGUF 放进解压目录后运行 `./start_chat.sh`；不需要 Ollama。
+- 模型 4 卷合并后 SHA256：`a356363d0065362037b62797384b4d4b11cd12d5d85d043f88cbebe09472c048`。
+- 全合一包（含 GGUF，Windows+Linux）仅本地/NAS 分发：`Fatfish_Chat_V20_AllInOne.zip`，不在本 Release。
 
